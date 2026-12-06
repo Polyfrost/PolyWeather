@@ -1,5 +1,6 @@
 ## Unreleased changes
 - Updated to OneConfig 1.11.0
+- Dropped support for Minecraft 1.21.4–1.21.10
 
 ## 1.3.3
 - Fixed PolyWeather weather being ignored by Cera's custom sky, light maps and shaders on 1.8.9
