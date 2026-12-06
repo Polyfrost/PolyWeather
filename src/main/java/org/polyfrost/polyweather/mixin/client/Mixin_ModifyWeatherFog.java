@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.At;
 //@Mixin(GameRenderer.class)
 public class Mixin_ModifyWeatherFog {
     //? if >1.8.9 {
-    @WrapOperation(method = /*? if >=1.21.11 {*/ {"getBaseColor", "updateRainFogState"} /*?} else if >=1.21.8 {*/ /*"setupFog" *//*?} else >=1.21.4 {*/ /*"computeFogColor" *//*?} else {*//* "setupColor" *//*?}*/, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;getRainLevel(F)F"))
+    @WrapOperation(method = /*? if >=1.21.11 {*/ {"getBaseColor", "updateRainFogState"} /*?} else {*//* "setupColor" *//*?}*/, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;getRainLevel(F)F"))
     private static float modifyPrecipitationStrength(ClientLevel instance, float delta, Operation<Float> original) {
     //?} else {
     /*@WrapOperation(method = "setupClearColor", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getRainLevel(F)F"))
