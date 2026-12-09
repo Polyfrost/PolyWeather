@@ -17,7 +17,7 @@ object ClientWeatherManager {
     private var prevStormStrength = 0f
 
     @JvmStatic
-    fun getRainStrength(delta: Float): Float {
+    fun getRainLevelStrength(delta: Float): Float {
         if (!isRainy) {
             prevRainStrength = 0f
             return 0f
@@ -42,7 +42,7 @@ object ClientWeatherManager {
     fun getPrecipitationStrength(delta: Float): Float {
         return when {
             isSnowy -> getSnowStrength(delta)
-            isRainy -> getRainStrength(delta)
+            isRainy -> getRainLevelStrength(delta)
             else -> 0f
         }
     }

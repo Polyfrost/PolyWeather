@@ -3,7 +3,7 @@ package org.polyfrost.polyweather.mixin.client;
 //? if =1.8.9 {
 /*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.minecraft.world.biome.Biome;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.biome.source.BiomeSource;
 import org.polyfrost.polyweather.client.ClientWeatherManager;
 import org.polyfrost.polyweather.client.PolyWeatherConfig;
