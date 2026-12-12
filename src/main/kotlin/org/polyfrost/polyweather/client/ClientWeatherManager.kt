@@ -40,15 +40,29 @@ object ClientWeatherManager {
 
     @JvmStatic
     fun getPrecipitationStrength(delta: Float): Float {
+        //? if =1.8.9 {
+        /*// World weather is queried by many renderers. A read must not advance
+        // interpolation, and a partial tick of zero must still report weather.
+        return when {
+            isSnowy -> snowStrength
+            isRainy -> rainStrength
+            else -> 0f
+        }.coerceIn(0f, 1f)
+        *///?} else {
         return when {
             isSnowy -> getSnowStrength(delta)
             isRainy -> getRainLevelStrength(delta)
             else -> 0f
         }
+        //?}
     }
 
     @JvmStatic
     fun getStormStrength(delta: Float): Float {
+        //? if =1.8.9 {
+        /*// Vanilla thunder strength is scaled by precipitation strength.
+        return if (isStormy) stormStrength.coerceIn(0f, 1f) * getPrecipitationStrength(delta) else 0f
+        *///?} else {
         if (!isStormy) {
             prevStormStrength = 0f
             return 0f
@@ -56,6 +70,7 @@ object ClientWeatherManager {
 
         prevStormStrength = lerp(prevStormStrength, stormStrength, delta)
         return prevStormStrength
+        //?}
     }
 
     private fun lerp(a: Float, b: Float, delta: Float): Float {
