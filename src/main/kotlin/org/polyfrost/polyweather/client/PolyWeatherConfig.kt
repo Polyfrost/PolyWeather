@@ -27,6 +27,7 @@ object PolyWeatherConfig : Config("${PolyWeatherConstants.ID}.json", "/assets/po
 
     @Checkbox(
         title = "Use real-world weather",
+        description = "Uses the weather where you live. Restart the game after turning this on.",
         category = "Weather"
     ) var isIrlWeather = false
 
@@ -58,7 +59,9 @@ object PolyWeatherConfig : Config("${PolyWeatherConstants.ID}.json", "/assets/po
     ) var thunderStrength = 1f
 
     init {
-        addDependency("weather", "Real-World Weather") { if (isIrlWeather) Property.Display.DISABLED else Property.Display.SHOWN }
+        for (option in listOf("weather", "rainStrength", "snowStrength", "thunderStrength")) {
+            addDependency(option, "Real-World Weather") { if (isIrlWeather) Property.Display.DISABLED else Property.Display.SHOWN }
+        }
         addDependency("rainStrength", "Not Snowing") { if (ClientWeatherManager.isRainy && !ClientWeatherManager.isSnowy) Property.Display.SHOWN else Property.Display.DISABLED }
         addDependency("snowStrength", "Snowing") { if (ClientWeatherManager.isSnowy) Property.Display.SHOWN else Property.Display.DISABLED }
         addDependency("thunderStrength", "Thundering") { if (ClientWeatherManager.isStormy) Property.Display.SHOWN else Property.Display.DISABLED }
