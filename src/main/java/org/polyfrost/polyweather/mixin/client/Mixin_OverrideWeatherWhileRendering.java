@@ -19,12 +19,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(GameRenderer.class)
 public class Mixin_OverrideWeatherWhileRendering {
     //? if <1.21.11 {
-    /*@Inject(method = /^? if >1.8.9 {^/ "render" /^?} else {^/ /^"render(FJ)V" ^//^?}^/, at = @At("HEAD"))
+    /*@Inject(method = /^? if >1.8.9 {^/ "renderLevel" /^?} else {^/ /^"renderWorld" ^//^?}^/, at = @At("HEAD"))
     private void startOverride(CallbackInfo ci) {
         ClientWeatherManager.overrideWeather = true;
     }
 
-    @Inject(method = /^? if >1.8.9 {^/ "render" /^?} else {^/ /^"render(FJ)V" ^//^?}^/, at = @At("RETURN"))
+    @Inject(method = /^? if >1.8.9 {^/ "renderLevel" /^?} else {^/ /^"renderWorld" ^//^?}^/, at = @At("RETURN"))
     private void stopOverride(CallbackInfo ci) {
         ClientWeatherManager.overrideWeather = false;
     }
