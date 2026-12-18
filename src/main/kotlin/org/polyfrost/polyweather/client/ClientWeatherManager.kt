@@ -40,7 +40,7 @@ object ClientWeatherManager {
 
     @JvmStatic
     fun getPrecipitationStrength(delta: Float): Float {
-        //? if =1.8.9 {
+        //? if <1.21.11 {
         /*// World weather is queried by many renderers. A read must not advance
         // interpolation, and a partial tick of zero must still report weather.
         return when {
@@ -59,7 +59,7 @@ object ClientWeatherManager {
 
     @JvmStatic
     fun getStormStrength(delta: Float): Float {
-        //? if =1.8.9 {
+        //? if <1.21.11 {
         /*// Vanilla thunder strength is scaled by precipitation strength.
         return if (isStormy) stormStrength.coerceIn(0f, 1f) * getPrecipitationStrength(delta) else 0f
         *///?} else {
