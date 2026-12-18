@@ -27,16 +27,18 @@ public class Mixin_WeatherSound {
     @WrapOperation(method = /*? if >=26.2 {*/ "tickWeatherEffects" /*?} else if >=1.21.4 {*/ /*"tickRainParticles" *//*?} else {*/ /*"tickRain" *//*?}*/, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;getRainLevel(F)F"))
     private float modifyPrecipitationSoundStrength(ClientLevel instance, float delta, Operation<Float> original) {
         //? if <1.21.11 {
-        /*// The world getter now returns the override too, so falling through
-        // when sounds are disabled would no longer suppress local rain sounds.
-        if (PolyWeatherConfig.isEnabled()) {
-            return PolyWeatherConfig.getEnableSounds() ? ClientWeatherManager.getPrecipitationStrength(delta) : 0.0F;
+        /*if (PolyWeatherConfig.isEnabled() && !PolyWeatherConfig.getEnableSounds()) {
+            ClientWeatherManager.useServerWeather = true;
+            try {
+                return original.call(instance, delta);
+            } finally {
+                ClientWeatherManager.useServerWeather = false;
+            }
         }
-        *///?} else {
+        *///?}
         if (PolyWeatherConfig.isEnabled() && PolyWeatherConfig.getEnableSounds()) {
             return ClientWeatherManager.getPrecipitationStrength(delta);
         }
-        //?}
 
         return original.call(instance, delta);
     }

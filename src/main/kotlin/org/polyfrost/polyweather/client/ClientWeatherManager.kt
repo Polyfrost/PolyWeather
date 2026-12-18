@@ -12,6 +12,9 @@ object ClientWeatherManager {
     private val snowStrength: Float get() = if (PolyWeatherConfig.isIrlWeather) RealWeatherHandler.rainStrength else PolyWeatherConfig.snowStrength
     private val stormStrength: Float get() = if (PolyWeatherConfig.isIrlWeather) RealWeatherHandler.thunderStrength else PolyWeatherConfig.thunderStrength
 
+    /** While true, client level rain/thunder getters return the server's real weather. */
+    @JvmField var useServerWeather = false
+
     private var prevRainStrength = 0f
     private var prevSnowStrength = 0f
     private var prevStormStrength = 0f
@@ -60,8 +63,7 @@ object ClientWeatherManager {
     @JvmStatic
     fun getStormStrength(delta: Float): Float {
         //? if <1.21.11 {
-        /*// Vanilla thunder strength is scaled by precipitation strength.
-        return if (isStormy) stormStrength.coerceIn(0f, 1f) * getPrecipitationStrength(delta) else 0f
+        /*return if (isStormy) stormStrength.coerceIn(0f, 1f) else 0f
         *///?} else {
         if (!isStormy) {
             prevStormStrength = 0f
