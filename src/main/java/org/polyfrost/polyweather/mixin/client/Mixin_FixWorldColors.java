@@ -39,18 +39,18 @@ public /*? if >=1.21.11 {*/ interface /*?} else {*//* class *//*?}*/ Mixin_FixWo
         };
     }
     //?} else {
-    /*// Override the client world query itself so every consumer (including custom
+    /*// Override the client world query itself so every render-time consumer (including custom
     // skies and shader uniforms) observes the same weather.
     @Inject(method = "getRainLevel", at = @At("HEAD"), cancellable = true)
     private void modifyClientRain(float delta, CallbackInfoReturnable<Float> cir) {
-        if ((Object) this instanceof ClientLevel && PolyWeatherConfig.isEnabled() && !ClientWeatherManager.useServerWeather) {
+        if ((Object) this instanceof ClientLevel && PolyWeatherConfig.isEnabled() && ClientWeatherManager.overrideWeather) {
             cir.setReturnValue(ClientWeatherManager.getPrecipitationStrength(delta));
         }
     }
 
     @Inject(method = "getThunderLevel", at = @At("HEAD"), cancellable = true)
     private void modifyClientThunder(float delta, CallbackInfoReturnable<Float> cir) {
-        if ((Object) this instanceof ClientLevel && PolyWeatherConfig.isEnabled() && !ClientWeatherManager.useServerWeather) {
+        if ((Object) this instanceof ClientLevel && PolyWeatherConfig.isEnabled() && ClientWeatherManager.overrideWeather) {
             cir.setReturnValue(ClientWeatherManager.getStormStrength(delta));
         }
     }

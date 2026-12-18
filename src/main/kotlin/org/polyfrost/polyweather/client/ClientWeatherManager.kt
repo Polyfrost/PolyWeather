@@ -12,8 +12,8 @@ object ClientWeatherManager {
     private val snowStrength: Float get() = if (PolyWeatherConfig.isIrlWeather) RealWeatherHandler.rainStrength else PolyWeatherConfig.snowStrength
     private val stormStrength: Float get() = if (PolyWeatherConfig.isIrlWeather) RealWeatherHandler.thunderStrength else PolyWeatherConfig.thunderStrength
 
-    /** True during the client tick, so client level rain/thunder getters return the server's real weather. */
-    @JvmField var useServerWeather = false
+    /** True while a frame renders; client level rain/thunder getters return the chosen weather only then. */
+    @JvmField var overrideWeather = false
 
     private var prevRainStrength = 0f
     private var prevSnowStrength = 0f
