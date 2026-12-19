@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.fog.environment.AtmosphericFogEnvironment;
 //?} elif >1.8.9 {
 /*import net.minecraft.client.renderer.FogRenderer;
 *///?} else {
-/*import net.minecraft.client.render.GameRenderer;
+/*import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.world.level.Level;
 *///?}
 import org.polyfrost.polyweather.client.ClientWeatherManager;
@@ -25,10 +25,10 @@ import org.spongepowered.asm.mixin.injection.At;
 public class Mixin_ModifyThunderStrength {
     //? if >1.8.9 {
     @WrapOperation(method = /*? if >=1.21.8 {*/ "getBaseColor" /*?} else {*/ /*"setupColor" *//*?}*/, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;getThunderLevel(F)F"))
-    private static float modifyThunderStrength(ClientLevel instance, float delta, Operation<Float> original) {
+    private static float polyweather$inline$modifyThunderStrength(ClientLevel instance, float delta, Operation<Float> original) {
     //?} else {
     /*@WrapOperation(method = "setupClearColor", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getThunderLevel(F)F"))
-    private static float modifyThunderStrength(Level instance, float delta, Operation<Float> original) {
+    private static float polyweather$inline$modifyThunderStrength(Level instance, float delta, Operation<Float> original) {
     *///?}
         if (PolyWeatherConfig.isEnabled()) {
             return ClientWeatherManager.getStormStrength(delta);

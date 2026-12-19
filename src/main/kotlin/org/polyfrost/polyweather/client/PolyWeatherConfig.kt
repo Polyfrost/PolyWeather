@@ -14,13 +14,16 @@ object PolyWeatherConfig : Config("${PolyWeatherConstants.ID}.json", "/assets/po
         title = "Enable PolyWeather",
         description = "Master switch to enable/disable the mod",
         category = "Weather"
-    ) @JvmStatic var isEnabled = false
+    )
+    @JvmStatic
+    var isEnabled = false
 
     @Dropdown(
         title = "Weather",
         options = ["Clear", "Rain", "Storm", "Snow"],
         category = "Weather"
-    ) var weather = 0
+    )
+    var weather = 0
 
     val weatherType: WeatherType
         get() = WeatherType.from(weather)
@@ -28,31 +31,43 @@ object PolyWeatherConfig : Config("${PolyWeatherConstants.ID}.json", "/assets/po
     @Checkbox(
         title = "Use IRL weather",
         category = "Weather"
-    ) var isIrlWeather = false
+    )
+    var isIrlWeather = false
 
     @Switch(
         title = "Enable Sounds",
         description = "Play weather sounds matching the visual weather",
         category = "Weather"
-    ) @JvmStatic var enableSounds = true
+    )
+    @JvmStatic
+    var enableSounds = true
 
     @Slider(
         title = "Rain intensity",
-        min = 0f, max = 1f, step = 0.1f,
+        min = 0f,
+        max = 1f,
+        step = 0.1f,
         category = "Weather"
-    ) var rainStrength = 1f
+    )
+    var rainStrength = 1f
 
     @Slider(
         title = "Snow intensity",
-        min = 0f, max = 1f, step = 0.1f,
+        min = 0f,
+        max = 1f,
+        step = 0.1f,
         category = "Weather"
-    ) var snowStrength = 1f
+    )
+    var snowStrength = 1f
 
     @Slider(
         title = "Thunder intensity",
-        min = 0f, max = 1f, step = 0.1f,
+        min = 0f,
+        max = 1f,
+        step = 0.1f,
         category = "Weather"
-    ) var thunderStrength = 1f
+    )
+    var thunderStrength = 1f
 
     init {
         addDependency("weather", "IRL Weather") { if (isIrlWeather) Property.Display.DISABLED else Property.Display.SHOWN }
