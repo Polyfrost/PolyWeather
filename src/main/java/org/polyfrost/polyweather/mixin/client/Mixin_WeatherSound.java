@@ -8,7 +8,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 *///?} elif <1.21.4 >1.8.9 {
 /*import net.minecraft.client.renderer.LevelRenderer;
 *///?} elif =1.8.9 {
-/*import net.minecraft.client.render.GameRenderer;
+/*import net.minecraft.client.renderer.GameRenderer;
 *///?}
 import org.polyfrost.polyweather.client.ClientWeatherManager;
 import org.polyfrost.polyweather.client.PolyWeatherConfig;
@@ -25,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.At;
 //@Mixin(GameRenderer.class)
 public class Mixin_WeatherSound {
     @WrapOperation(method = /*? if >=26.2 {*/ "tickWeatherEffects" /*?} else if >=1.21.4 {*/ /*"tickRainParticles" *//*?} else {*/ /*"tickRain" *//*?}*/, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;getRainLevel(F)F"))
-    private float modifyPrecipitationSoundStrength(ClientLevel instance, float delta, Operation<Float> original) {
+    private float polyweather$modifyPrecipitationSoundStrength(ClientLevel instance, float delta, Operation<Float> original) {
         if (PolyWeatherConfig.isEnabled() && PolyWeatherConfig.getEnableSounds()) {
             return ClientWeatherManager.getPrecipitationStrength(delta);
         }

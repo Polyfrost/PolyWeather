@@ -14,7 +14,7 @@ import net.minecraft.core.BlockPos;
 *///?} else {
 /*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.minecraft.client.render.GameRenderer;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.world.biome.source.BiomeSource;
 *///?}
 import net.minecraft.world.level.biome.Biome;
@@ -35,10 +35,11 @@ public class Mixin_AllowWeatherEverywhere {
     //? if >1.8.9 {
     //? if >=1.21.4 {
     @ModifyReturnValue(method = "getPrecipitationAt", at = @At("RETURN"))
+    private Biome.Precipitation polyweather$changeWeather(Biome.Precipitation original) {
     //?} else {
     /*@WrapOperation(method = "renderSnowAndRain", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/biome/Biome;getPrecipitationAt(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/biome/Biome$Precipitation;"))
+    private Biome.Precipitation polyweather$inline$changeWeather(Biome instance, BlockPos pos, Operation<Biome.Precipitation> original) {
     *///?}
-    private Biome.Precipitation changeWeather(/*? if >=1.21.4 {*/ Biome.Precipitation original /*?} else {*/ /*Biome instance, BlockPos pos, Operation<Biome.Precipitation> original *//*?}*/) {
         if (PolyWeatherConfig.isEnabled()) {
             if (ClientWeatherManager.isSnowy()) {
                 return Biome.Precipitation.SNOW;
@@ -49,15 +50,13 @@ public class Mixin_AllowWeatherEverywhere {
             }
         }
 
-
         return original/*? if <1.21.4 {*//*.call(instance, pos) *//*?}*/;
     }
     //?}
 
     //? if <1.21.4 {
-    /*//~ if = 1.8.9 'hasPrecipitation' -> 'isRainy'
-    @WrapOperation(method = "renderSnowAndRain", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/biome/Biome;hasPrecipitation()Z"))
-    private boolean allowWeatherEverywhere(Biome instance, Operation<Boolean> original) {
+    /*@WrapOperation(method = "renderSnowAndRain", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/biome/Biome;hasPrecipitation()Z"))
+    private boolean polyweather$inline$allowWeatherEverywhere(Biome instance, Operation<Boolean> original) {
         if (PolyWeatherConfig.isEnabled()) {
             return true;
         }
@@ -68,7 +67,7 @@ public class Mixin_AllowWeatherEverywhere {
 
     //? if =1.8.9 {
     /*@WrapOperation(method = "renderSnowAndRain", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/biome/source/BiomeSource;adjustTemperatureForHeight(FI)F"))
-    private float changeWeather(BiomeSource instance, float temperature, int height, Operation<Float> original) {
+    private float polyweather$inline$changeWeather(BiomeSource instance, float temperature, int height, Operation<Float> original) {
         if (PolyWeatherConfig.isEnabled()) {
             return ClientWeatherManager.isSnowy() ? 0.0F : 0.15F;
         }
