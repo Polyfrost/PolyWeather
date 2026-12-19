@@ -11,8 +11,8 @@ import org.polyfrost.polyweather.util.WeatherType
 
 object PolyWeatherConfig : Config("${PolyWeatherConstants.ID}.json", "/assets/polyweather/polyweather_dark.svg", PolyWeatherConstants.NAME, Category.QOL) {
     @Switch(
-        title = "Enable PolyWeather",
-        description = "Master switch to enable/disable the mod",
+        title = "Enabled",
+        description = "Turns the mod on or off.",
         category = "Weather"
     ) @JvmStatic var isEnabled = false
 
@@ -26,7 +26,8 @@ object PolyWeatherConfig : Config("${PolyWeatherConstants.ID}.json", "/assets/po
         get() = WeatherType.from(weather)
 
     @Checkbox(
-        title = "Use IRL weather",
+        title = "Use real-world weather",
+        description = "Uses the weather where you live. Restart the game after turning this on.",
         category = "Weather"
     ) var isIrlWeather = false
 
@@ -38,24 +39,29 @@ object PolyWeatherConfig : Config("${PolyWeatherConstants.ID}.json", "/assets/po
 
     @Slider(
         title = "Rain intensity",
+        description = "0 is none, 1 is full.",
         min = 0f, max = 1f, step = 0.1f,
         category = "Weather"
     ) var rainStrength = 1f
 
     @Slider(
         title = "Snow intensity",
+        description = "0 is none, 1 is full.",
         min = 0f, max = 1f, step = 0.1f,
         category = "Weather"
     ) var snowStrength = 1f
 
     @Slider(
         title = "Thunder intensity",
+        description = "0 is none, 1 is full.",
         min = 0f, max = 1f, step = 0.1f,
         category = "Weather"
     ) var thunderStrength = 1f
 
     init {
-        addDependency("weather", "IRL Weather") { if (isIrlWeather) Property.Display.DISABLED else Property.Display.SHOWN }
+        for (option in listOf("weather", "rainStrength", "snowStrength", "thunderStrength")) {
+            addDependency(option, "Real-World Weather") { if (isIrlWeather) Property.Display.DISABLED else Property.Display.SHOWN }
+        }
         addDependency("rainStrength", "Not Snowing") { if (ClientWeatherManager.isRainy && !ClientWeatherManager.isSnowy) Property.Display.SHOWN else Property.Display.DISABLED }
         addDependency("snowStrength", "Snowing") { if (ClientWeatherManager.isSnowy) Property.Display.SHOWN else Property.Display.DISABLED }
         addDependency("thunderStrength", "Thundering") { if (ClientWeatherManager.isStormy) Property.Display.SHOWN else Property.Display.DISABLED }
