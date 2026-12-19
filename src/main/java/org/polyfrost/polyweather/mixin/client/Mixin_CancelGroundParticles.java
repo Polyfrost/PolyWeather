@@ -1,5 +1,7 @@
 package org.polyfrost.polyweather.mixin.client;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 //? if >=26.2 {
 import net.minecraft.client.multiplayer.ClientLevel;
 //?} else if >=1.21.4 {
@@ -8,16 +10,14 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.WeatherEffectRenderer;
 import net.minecraft.server.level.ParticleStatus;
 *///?} elif >1.8.9 {
-/*import net.minecraft.client.renderer.LevelRenderer;
+/*import net.minecraft.client.Camera;
+import net.minecraft.client.renderer.LevelRenderer;
 *///?} else {
-/*import net.minecraft.client.render.GameRenderer;
+/*import net.minecraft.client.renderer.GameRenderer;
 *///?}
 import org.polyfrost.polyweather.client.ClientWeatherManager;
 import org.polyfrost.polyweather.client.PolyWeatherConfig;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 //? if >=26.2 {
 @Mixin(ClientLevel.class)
@@ -28,10 +28,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?} else
 //@Mixin(GameRenderer.class)
 public class Mixin_CancelGroundParticles {
-    @Inject(method = /*? if >=26.2 {*/ "tickWeatherEffects" /*?} else if >=1.21.4 {*/ /*"tickRainParticles" *//*?} else {*/ /*"tickRain" *//*?}*/, at = @At("HEAD"), cancellable = true)
-    private void cancelGroundParticles(/*? if >=1.21.4 <26.2 {*/ /*ClientLevel clientLevel, Camera camera, int m, ParticleStatus particleStatus, *//*?}*/ /*? if >=1.21.11 <26.2 {*/ /*int j, *//*?}*/ CallbackInfo ci) {
+    @WrapMethod(method = /*? if >=26.2 {*/ "tickWeatherEffects" /*?} else if >=1.21.4 {*/ /*"tickRainParticles" *//*?} else {*/ /*"tickRain" *//*?}*/)
+    private void polyweather$cancelGroundParticles(/*? if >=1.21.4 <26.2 {*/ /*ClientLevel level, Camera camera, int ticks, ParticleStatus particleStatus, int rainDistance, *//*?} elif >1.8.9 <1.21.4 {*/ /*Camera camera, *//*?}*/ Operation<Void> original) {
         if (PolyWeatherConfig.isEnabled() && (!ClientWeatherManager.isRainy() || ClientWeatherManager.isSnowy())) {
-            ci.cancel();
+            return;
         }
+
+        original.call(/*? if >=1.21.4 <26.2 {*/ /*level, camera, ticks, particleStatus, rainDistance *//*?} elif >1.8.9 <1.21.4 {*/ /*camera *//*?}*/);
     }
 }
