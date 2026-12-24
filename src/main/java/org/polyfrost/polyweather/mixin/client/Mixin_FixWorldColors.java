@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public /*? if >=1.21.11 {*/ interface /*?} else {*//* class *//*?}*/ Mixin_FixWorldColors {
     //? if >=1.21.11 {
     @ModifyReturnValue(method = "from", at = @At("RETURN"))
-    private static WeatherAttributes.WeatherAccess modifyWeather(WeatherAttributes.WeatherAccess original, Level level) {
+    private static WeatherAttributes.WeatherAccess polyweather$modifyWeather(WeatherAttributes.WeatherAccess original, Level level) {
         if (!level.isClientSide()) return original;
         return new WeatherAttributes.WeatherAccess() {
             @Override
@@ -42,14 +42,14 @@ public /*? if >=1.21.11 {*/ interface /*?} else {*//* class *//*?}*/ Mixin_FixWo
     /*// Override the client world query itself so every render-time consumer (including custom
     // skies and shader uniforms) observes the same weather.
     @Inject(method = "getRainLevel", at = @At("HEAD"), cancellable = true)
-    private void modifyClientRain(float delta, CallbackInfoReturnable<Float> cir) {
+    private void polyweather$modifyClientRain(float delta, CallbackInfoReturnable<Float> cir) {
         if ((Object) this instanceof ClientLevel && PolyWeatherConfig.isEnabled() && ClientWeatherManager.overrideWeather) {
             cir.setReturnValue(ClientWeatherManager.getPrecipitationStrength(delta));
         }
     }
 
     @Inject(method = "getThunderLevel", at = @At("HEAD"), cancellable = true)
-    private void modifyClientThunder(float delta, CallbackInfoReturnable<Float> cir) {
+    private void polyweather$modifyClientThunder(float delta, CallbackInfoReturnable<Float> cir) {
         if ((Object) this instanceof ClientLevel && PolyWeatherConfig.isEnabled() && ClientWeatherManager.overrideWeather) {
             cir.setReturnValue(ClientWeatherManager.getStormStrength(delta));
         }
