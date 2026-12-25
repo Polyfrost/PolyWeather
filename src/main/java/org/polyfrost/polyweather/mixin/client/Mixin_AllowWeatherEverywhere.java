@@ -78,21 +78,22 @@ public class Mixin_AllowWeatherEverywhere {
     }
     *///?}
 
-    // tickRain only runs for rain while the mod is on, see Mixin_CancelGroundParticles
+    // tickRain only runs for rain while the mod is on, see Mixin_CancelGroundParticles.
+    // without the mod's sounds, it follows the server's rain, see Mixin_WeatherSound
     //? if =1.8.9 {
     /*@ModifyExpressionValue(method = "tickRain", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/biome/Biome;hasPrecipitation()Z"))
     private boolean polyweather$splashInDryBiomes(boolean original) {
-        return PolyWeatherConfig.isEnabled() || original;
+        return (PolyWeatherConfig.isEnabled() && PolyWeatherConfig.getEnableSounds()) || original;
     }
 
     @ModifyExpressionValue(method = "tickRain", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/biome/Biome;getTemperature(Lnet/minecraft/core/BlockPos;)F"))
     private float polyweather$splashInSnowyBiomes(float original) {
-        return PolyWeatherConfig.isEnabled() ? 0.15F : original;
+        return PolyWeatherConfig.isEnabled() && PolyWeatherConfig.getEnableSounds() ? 0.15F : original;
     }
     *///?} elif <1.21.4 {
     /*@ModifyExpressionValue(method = "tickRain", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/biome/Biome;getPrecipitationAt(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/biome/Biome$Precipitation;"))
     private Biome.Precipitation polyweather$splashEverywhere(Biome.Precipitation original) {
-        return PolyWeatherConfig.isEnabled() ? Biome.Precipitation.RAIN : original;
+        return PolyWeatherConfig.isEnabled() && PolyWeatherConfig.getEnableSounds() ? Biome.Precipitation.RAIN : original;
     }
     *///?}
 }
