@@ -1,6 +1,5 @@
 package org.polyfrost.polyweather.client.realtime
 
-import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import org.apache.logging.log4j.LogManager
 import org.polyfrost.oneconfig.api.event.v1.eventHandler
@@ -126,17 +125,8 @@ object RealWeatherHandler {
         retryDelaySeconds = (retryDelaySeconds * 2).coerceAtMost(MAX_RETRY_SECONDS)
     }
 
-    private fun fetchJson(url: String): JsonElement? {
-        return try {
-            JsonUtils.parseFromUrl(url)
-        } catch (e: Exception) {
-            logger.error("Failed to fetch JSON from {}", url, e)
-            null
-        }
-    }
-
     private fun obtainLongitudeLatitude(): Pair<Double, Double>? {
-        val json = fetchJson("http://ip-api.com/json") as? JsonObject
+        val json = JsonUtils.parseFromUrl("http://ip-api.com/json") as? JsonObject
         if (json == null) {
             logger.error("Failed to obtain JSON from ip-api.com")
             return null
@@ -151,15 +141,16 @@ object RealWeatherHandler {
             val longitude = json.get("lon").asDouble
             val latitude = json.get("lat").asDouble
             return Pair(longitude, latitude)
-        } catch (e: Exception) {
-            logger.error("Failed to obtain latitude and longitude from ip-api.com JSON", e)
+        } catch (_: Exception) {
+            // the exception's message can contain the player's location
+            logger.error("Failed to obtain latitude and longitude from ip-api.com JSON")
             return null
         }
     }
 
     private fun obtainHourlyWeatherCodes(longitude: Double, latitude: Double): Map<Instant, WMOCode> {
         // UTC so the returned timestamps match the instants used to look them up
-        val json = fetchJson("https://api.open-meteo.com/v1/forecast?latitude=$latitude&longitude=$longitude&hourly=weathercode&timezone=UTC") as? JsonObject
+        val json = JsonUtils.parseFromUrl("https://api.open-meteo.com/v1/forecast?latitude=$latitude&longitude=$longitude&hourly=weathercode&timezone=UTC") as? JsonObject
         if (json == null) {
             logger.error("Failed to obtain JSON from open-meteo.com")
             return emptyMap()
