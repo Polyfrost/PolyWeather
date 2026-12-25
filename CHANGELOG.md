@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed rain having no splashes or sounds in dry and snowy biomes on 1.8.9 and 1.21.1
+- Fixed IRL weather only working after a restart when it was turned on in the settings
 
 ## [1.3.5] - 2026-12-19
 

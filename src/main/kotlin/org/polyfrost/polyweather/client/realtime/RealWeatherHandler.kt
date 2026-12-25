@@ -69,12 +69,13 @@ object RealWeatherHandler {
         }
 
     fun initialize() {
-        if (!PolyWeatherConfig.isIrlWeather) {
-            return
-        }
-
         var tickCount = 0
         eventHandler<TickEvent.Start> {
+            if (!PolyWeatherConfig.isIrlWeather) {
+                tickCount = 0
+                return@eventHandler
+            }
+
             // Only check once every 1200 ticks (1 minute)
             if (tickCount++ % 1200 != 0) {
                 return@eventHandler
@@ -85,10 +86,6 @@ object RealWeatherHandler {
                     populate()
                 }
             }
-        }
-
-        runAsync {
-            populate()
         }
     }
 
