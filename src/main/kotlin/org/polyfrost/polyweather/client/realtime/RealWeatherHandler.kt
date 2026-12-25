@@ -161,26 +161,26 @@ object RealWeatherHandler {
             return emptyMap()
         }
 
-        val hourly = json.getAsJsonObject("hourly")
-        val time = hourly?.getAsJsonArray("time")
-        val weatherCode = hourly?.getAsJsonArray("weathercode")
-        if (time == null || weatherCode == null || time.size() != weatherCode.size()) {
-            logger.error("open-meteo.com did not return an hourly forecast")
-            return emptyMap()
-        }
-
-        val weatherCodes = mutableMapOf<Instant, WMOCode>()
         try {
+            val hourly = json.getAsJsonObject("hourly")
+            val time = hourly?.getAsJsonArray("time")
+            val weatherCode = hourly?.getAsJsonArray("weathercode")
+            if (time == null || weatherCode == null || time.size() != weatherCode.size()) {
+                logger.error("open-meteo.com did not return an hourly forecast")
+                return emptyMap()
+            }
+
+            val weatherCodes = mutableMapOf<Instant, WMOCode>()
             for (i in 0 until time.size()) {
                 val value = time.get(i).asString
                 val code = WMOCode.fromCode(weatherCode.get(i).asInt)
                 weatherCodes[LocalDateTime.parse(value).toInstant(ZoneOffset.UTC)] = code
             }
-        } catch (e: Exception) {
-            logger.error("Failed to parse the hourly forecast from open-meteo.com", e)
+            return weatherCodes
+        } catch (_: Exception) {
+            // the exception's message can contain parts of the response, which has the player's location
+            logger.error("Failed to parse the hourly forecast from open-meteo.com")
             return emptyMap()
         }
-
-        return weatherCodes
     }
 }
