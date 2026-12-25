@@ -104,6 +104,11 @@ object RealWeatherHandler {
                 return
             }
 
+            // the player may have turned it off in the meantime
+            if (!PolyWeatherConfig.isIrlWeather) {
+                return
+            }
+
             val (longitude, latitude) = longitudeLatitude
 
             val weatherCodes = obtainHourlyWeatherCodes(longitude, latitude)
