@@ -85,7 +85,7 @@ object RealWeatherHandler {
                     populate()
                 }
             }
-        }.register()
+        }
 
         runAsync {
             populate()
