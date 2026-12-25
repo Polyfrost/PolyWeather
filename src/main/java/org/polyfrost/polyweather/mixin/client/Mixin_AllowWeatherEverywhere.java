@@ -7,12 +7,14 @@ import net.minecraft.client.multiplayer.ClientLevel;
 /*import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.client.renderer.WeatherEffectRenderer;
 *///?} elif >1.8.9 {
-/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+/*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.core.BlockPos;
 *///?} else {
-/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+/*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.world.biome.source.BiomeSource;
@@ -73,6 +75,24 @@ public class Mixin_AllowWeatherEverywhere {
         }
 
         return original.call(instance, temperature, height);
+    }
+    *///?}
+
+    // tickRain only runs for rain while the mod is on, see Mixin_CancelGroundParticles
+    //? if =1.8.9 {
+    /*@ModifyExpressionValue(method = "tickRain", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/biome/Biome;hasPrecipitation()Z"))
+    private boolean polyweather$splashInDryBiomes(boolean original) {
+        return PolyWeatherConfig.isEnabled() || original;
+    }
+
+    @ModifyExpressionValue(method = "tickRain", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/biome/Biome;getTemperature(Lnet/minecraft/core/BlockPos;)F"))
+    private float polyweather$splashInSnowyBiomes(float original) {
+        return PolyWeatherConfig.isEnabled() ? 0.15F : original;
+    }
+    *///?} elif <1.21.4 {
+    /*@ModifyExpressionValue(method = "tickRain", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/biome/Biome;getPrecipitationAt(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/biome/Biome$Precipitation;"))
+    private Biome.Precipitation polyweather$splashEverywhere(Biome.Precipitation original) {
+        return PolyWeatherConfig.isEnabled() ? Biome.Precipitation.RAIN : original;
     }
     *///?}
 }
