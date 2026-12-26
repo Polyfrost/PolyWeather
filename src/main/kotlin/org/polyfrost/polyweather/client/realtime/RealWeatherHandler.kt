@@ -80,24 +80,23 @@ object RealWeatherHandler {
                 return@eventHandler
             }
 
-            if (!data.containsKey(nextHour)) {
-                runAsync {
-                    populate()
-                }
+            runAsync {
+                populate()
             }
         }
     }
 
     private fun populate() {
-        if (Instant.now().isBefore(retryAfter)) {
-            return
-        }
-
         if (!populating.compareAndSet(false, true)) {
             return
         }
 
         try {
+            // checked here because another populate may have finished since this one was started
+            if (!PolyWeatherConfig.isIrlWeather || data.containsKey(nextHour) || Instant.now().isBefore(retryAfter)) {
+                return
+            }
+
             val longitudeLatitude = obtainLongitudeLatitude()
             if (longitudeLatitude == null) {
                 backOff()
