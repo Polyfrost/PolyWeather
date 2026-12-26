@@ -114,7 +114,7 @@ object RealWeatherHandler {
             val (longitude, latitude) = longitudeLatitude
 
             val weatherCodes = obtainHourlyWeatherCodes(longitude, latitude)
-            if (weatherCodes.isEmpty()) {
+            if (nextHour !in weatherCodes) {
                 backOff()
                 return
             }
