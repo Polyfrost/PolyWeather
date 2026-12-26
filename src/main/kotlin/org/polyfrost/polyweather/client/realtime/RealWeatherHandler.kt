@@ -67,10 +67,13 @@ object RealWeatherHandler {
             return currentCode.snow
         }
 
+    private val isActive: Boolean
+        get() = PolyWeatherConfig.isEnabled && PolyWeatherConfig.isIrlWeather
+
     fun initialize() {
         var tickCount = 0
         eventHandler<TickEvent.Start> {
-            if (!PolyWeatherConfig.isIrlWeather) {
+            if (!isActive) {
                 tickCount = 0
                 return@eventHandler
             }
@@ -93,7 +96,7 @@ object RealWeatherHandler {
 
         try {
             // checked here because another populate may have finished since this one was started
-            if (!PolyWeatherConfig.isIrlWeather || data.containsKey(nextHour) || Instant.now().isBefore(retryAfter)) {
+            if (!isActive || data.containsKey(nextHour) || Instant.now().isBefore(retryAfter)) {
                 return
             }
 
@@ -104,7 +107,7 @@ object RealWeatherHandler {
             }
 
             // the player may have turned it off in the meantime
-            if (!PolyWeatherConfig.isIrlWeather) {
+            if (!isActive) {
                 return
             }
 
