@@ -11,17 +11,17 @@ import org.polyfrost.polyweather.util.WeatherType
 
 object PolyWeatherConfig : Config("${PolyWeatherConstants.ID}.json", "/assets/polyweather/polyweather_dark.svg", PolyWeatherConstants.NAME, Category.QOL) {
     @Switch(
-        title = "Enable PolyWeather",
-        description = "Master switch to enable/disable the mod",
-        category = "Weather"
+        title = "polyweather.config.enabled",
+        description = "polyweather.config.enabled.description",
+        category = "polyweather.config.category.weather"
     )
     @JvmStatic
     var isEnabled = false
 
     @Dropdown(
-        title = "Weather",
-        options = ["Clear", "Rain", "Storm", "Snow"],
-        category = "Weather"
+        title = "polyweather.config.weather",
+        options = ["polyweather.config.weather.option.clear", "polyweather.config.weather.option.rain", "polyweather.config.weather.option.storm", "polyweather.config.weather.option.snow"],
+        category = "polyweather.config.category.weather"
     )
     var weather = 0
 
@@ -29,43 +29,43 @@ object PolyWeatherConfig : Config("${PolyWeatherConstants.ID}.json", "/assets/po
         get() = WeatherType.from(weather)
 
     @Checkbox(
-        title = "Use IRL weather",
-        category = "Weather"
+        title = "polyweather.config.irl-weather",
+        category = "polyweather.config.category.weather"
     )
     var isIrlWeather = false
 
     @Switch(
-        title = "Enable Sounds",
-        description = "Play weather sounds matching the visual weather",
-        category = "Weather"
+        title = "polyweather.config.enable-sounds",
+        description = "polyweather.config.enable-sounds.description",
+        category = "polyweather.config.category.weather"
     )
     @JvmStatic
     var enableSounds = true
 
     @Slider(
-        title = "Rain intensity",
+        title = "polyweather.config.rain-strength",
         min = 0f,
         max = 1f,
         step = 0.1f,
-        category = "Weather"
+        category = "polyweather.config.category.weather"
     )
     var rainStrength = 1f
 
     @Slider(
-        title = "Snow intensity",
+        title = "polyweather.config.snow-strength",
         min = 0f,
         max = 1f,
         step = 0.1f,
-        category = "Weather"
+        category = "polyweather.config.category.weather"
     )
     var snowStrength = 1f
 
     @Slider(
-        title = "Thunder intensity",
+        title = "polyweather.config.thunder-strength",
         min = 0f,
         max = 1f,
         step = 0.1f,
-        category = "Weather"
+        category = "polyweather.config.category.weather"
     )
     var thunderStrength = 1f
 
