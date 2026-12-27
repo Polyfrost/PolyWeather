@@ -12,6 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated to OneConfig 1.12.1
 - Raised the minimum Fabric Loader version to 0.19.5
 
+### Fixed
+
+- Fixed rain having no splashes or sounds in dry and snowy biomes on 1.8.9 and 1.21.1
+- Fixed IRL weather only working after a restart when it was turned on in the settings
+- Fixed your approximate location ending up in the log if the location service returned an unreadable one
+
 ## [1.3.5] - 2026-12-19
 
 ### Added

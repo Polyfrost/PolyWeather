@@ -1,6 +1,5 @@
 package org.polyfrost.polyweather.client.realtime
 
-import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import org.apache.logging.log4j.LogManager
 import org.polyfrost.oneconfig.api.event.v1.eventHandler
@@ -68,50 +67,54 @@ object RealWeatherHandler {
             return currentCode.snow
         }
 
-    fun initialize() {
-        if (!PolyWeatherConfig.isIrlWeather) {
-            return
-        }
+    private val isActive: Boolean
+        get() = PolyWeatherConfig.isEnabled && PolyWeatherConfig.isIrlWeather
 
+    fun initialize() {
         var tickCount = 0
         eventHandler<TickEvent.Start> {
+            if (!isActive) {
+                tickCount = 0
+                return@eventHandler
+            }
+
             // Only check once every 1200 ticks (1 minute)
             if (tickCount++ % 1200 != 0) {
                 return@eventHandler
             }
 
-            if (!data.containsKey(nextHour)) {
-                runAsync {
-                    populate()
-                }
+            runAsync {
+                populate()
             }
-        }.register()
-
-        runAsync {
-            populate()
         }
     }
 
     private fun populate() {
-        if (Instant.now().isBefore(retryAfter)) {
-            return
-        }
-
         if (!populating.compareAndSet(false, true)) {
             return
         }
 
         try {
+            // checked here because another populate may have finished since this one was started
+            if (!isActive || data.containsKey(nextHour) || Instant.now().isBefore(retryAfter)) {
+                return
+            }
+
             val longitudeLatitude = obtainLongitudeLatitude()
             if (longitudeLatitude == null) {
                 backOff()
                 return
             }
 
+            // the player may have turned it off in the meantime
+            if (!isActive) {
+                return
+            }
+
             val (longitude, latitude) = longitudeLatitude
 
             val weatherCodes = obtainHourlyWeatherCodes(longitude, latitude)
-            if (weatherCodes.isEmpty()) {
+            if (nextHour !in weatherCodes) {
                 backOff()
                 return
             }
@@ -129,17 +132,8 @@ object RealWeatherHandler {
         retryDelaySeconds = (retryDelaySeconds * 2).coerceAtMost(MAX_RETRY_SECONDS)
     }
 
-    private fun fetchJson(url: String): JsonElement? {
-        return try {
-            JsonUtils.parseFromUrl(url)
-        } catch (e: Exception) {
-            logger.error("Failed to fetch JSON from {}", url, e)
-            null
-        }
-    }
-
     private fun obtainLongitudeLatitude(): Pair<Double, Double>? {
-        val json = fetchJson("http://ip-api.com/json") as? JsonObject
+        val json = JsonUtils.parseFromUrl("http://ip-api.com/json") as? JsonObject
         if (json == null) {
             logger.error("Failed to obtain JSON from ip-api.com")
             return null
@@ -154,40 +148,41 @@ object RealWeatherHandler {
             val longitude = json.get("lon").asDouble
             val latitude = json.get("lat").asDouble
             return Pair(longitude, latitude)
-        } catch (e: Exception) {
-            logger.error("Failed to obtain latitude and longitude from ip-api.com JSON", e)
+        } catch (_: Exception) {
+            // the exception's message can contain the player's location
+            logger.error("Failed to obtain latitude and longitude from ip-api.com JSON")
             return null
         }
     }
 
     private fun obtainHourlyWeatherCodes(longitude: Double, latitude: Double): Map<Instant, WMOCode> {
         // UTC so the returned timestamps match the instants used to look them up
-        val json = fetchJson("https://api.open-meteo.com/v1/forecast?latitude=$latitude&longitude=$longitude&hourly=weathercode&timezone=UTC") as? JsonObject
+        val json = JsonUtils.parseFromUrl("https://api.open-meteo.com/v1/forecast?latitude=$latitude&longitude=$longitude&hourly=weathercode&timezone=UTC") as? JsonObject
         if (json == null) {
             logger.error("Failed to obtain JSON from open-meteo.com")
             return emptyMap()
         }
 
-        val hourly = json.getAsJsonObject("hourly")
-        val time = hourly?.getAsJsonArray("time")
-        val weatherCode = hourly?.getAsJsonArray("weathercode")
-        if (time == null || weatherCode == null || time.size() != weatherCode.size()) {
-            logger.error("open-meteo.com did not return an hourly forecast")
-            return emptyMap()
-        }
-
-        val weatherCodes = mutableMapOf<Instant, WMOCode>()
         try {
+            val hourly = json.getAsJsonObject("hourly")
+            val time = hourly?.getAsJsonArray("time")
+            val weatherCode = hourly?.getAsJsonArray("weathercode")
+            if (time == null || weatherCode == null || time.size() != weatherCode.size()) {
+                logger.error("open-meteo.com did not return an hourly forecast")
+                return emptyMap()
+            }
+
+            val weatherCodes = mutableMapOf<Instant, WMOCode>()
             for (i in 0 until time.size()) {
                 val value = time.get(i).asString
                 val code = WMOCode.fromCode(weatherCode.get(i).asInt)
                 weatherCodes[LocalDateTime.parse(value).toInstant(ZoneOffset.UTC)] = code
             }
-        } catch (e: Exception) {
-            logger.error("Failed to parse the hourly forecast from open-meteo.com", e)
+            return weatherCodes
+        } catch (_: Exception) {
+            // the exception's message can contain parts of the response, which has the player's location
+            logger.error("Failed to parse the hourly forecast from open-meteo.com")
             return emptyMap()
         }
-
-        return weatherCodes
     }
 }

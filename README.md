@@ -9,7 +9,7 @@ PolyWeather swaps the weather you see for one you pick. It's purely visual, the 
 - Intensity sliders for rain, snow and thunder
 - Sky, clouds and fog tint to match the weather you picked
 - Rain sounds and ground splashes follow along
-- Use the real weather where you live (restart the game after turning this on)
+- Use the real weather where you live
 
 ## Supported versions
 
