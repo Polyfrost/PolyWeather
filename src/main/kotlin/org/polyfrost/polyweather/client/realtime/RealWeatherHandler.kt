@@ -57,10 +57,8 @@ object RealWeatherHandler {
     fun initialize() {
         var tickCount = 0
         eventHandler<TickEvent.Start> {
-            // the config screen shows the IRL weather even while the mod is off
-            if (PolyWeatherConfig.isIrlWeather) {
-                updateCurrentWeather()
-            }
+            // not only while active, the settings screen reads the weather as soon as IRL weather is turned on
+            updateCurrentWeather()
 
             if (!isActive) {
                 tickCount = 0
