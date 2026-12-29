@@ -35,25 +35,15 @@ object RealWeatherHandler {
     @Volatile
     private var retryDelaySeconds = MIN_RETRY_SECONDS
 
-    val currentCode: WMOCode?
-        get() = data[currentHour]
+    // renderers read these for every rain column, so they are only recomputed once per tick
+    var rainStrength = 0f
+        private set
 
-    val nextCode: WMOCode?
-        get() = data[nextHour]
+    var thunderStrength = 0f
+        private set
 
-    val rainStrength: Float
-        get() {
-            val currentCode = currentCode ?: return 0f
-            val nextCode = nextCode ?: return 0f
-            return interpolate(currentCode.rainStrength, nextCode.rainStrength, currentTime)
-        }
-
-    val thunderStrength: Float
-        get() {
-            val currentCode = currentCode ?: return 0f
-            val nextCode = nextCode ?: return 0f
-            return interpolate(currentCode.thunderStrength, nextCode.thunderStrength, currentTime)
-        }
+    var isSnowy = false
+        private set
 
     val isRainy: Boolean
         get() = rainStrength > 0.05
@@ -61,18 +51,17 @@ object RealWeatherHandler {
     val isStormy: Boolean
         get() = thunderStrength > 0.05
 
-    val isSnowy: Boolean
-        get() {
-            val currentCode = currentCode ?: return false
-            return currentCode.snow
-        }
-
     private val isActive: Boolean
         get() = PolyWeatherConfig.isEnabled && PolyWeatherConfig.isIrlWeather
 
     fun initialize() {
         var tickCount = 0
         eventHandler<TickEvent.Start> {
+            // the config screen shows the IRL weather even while the mod is off
+            if (PolyWeatherConfig.isIrlWeather) {
+                updateCurrentWeather()
+            }
+
             if (!isActive) {
                 tickCount = 0
                 return@eventHandler
@@ -87,6 +76,22 @@ object RealWeatherHandler {
                 populate()
             }
         }
+    }
+
+    private fun updateCurrentWeather() {
+        val currentCode = data[currentHour]
+        val nextCode = data[nextHour]
+        isSnowy = currentCode?.snow ?: false
+
+        if (currentCode == null || nextCode == null) {
+            rainStrength = 0f
+            thunderStrength = 0f
+            return
+        }
+
+        val time = currentTime
+        rainStrength = interpolate(currentCode.rainStrength, nextCode.rainStrength, time)
+        thunderStrength = interpolate(currentCode.thunderStrength, nextCode.thunderStrength, time)
     }
 
     private fun populate() {
