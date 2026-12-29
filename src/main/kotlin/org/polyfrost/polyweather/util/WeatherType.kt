@@ -8,7 +8,7 @@ enum class WeatherType {
 
     companion object {
         fun from(idx: Int): WeatherType {
-            return values()[idx]
+            return entries[idx]
         }
     }
 }

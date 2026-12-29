@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Updated to OneConfig 1.12.1
 - Raised the minimum Fabric Loader version to 0.19.5
+- Improved performance while rain or snow is visible, mainly with IRL weather
 
 ### Fixed
 
