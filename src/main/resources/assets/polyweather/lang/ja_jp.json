@@ -1,0 +1,16 @@
+{
+  "polyweather.config.enabled": "PolyWeatherを有効化",
+  "polyweather.config.enabled.description": "mod全体のオン・オフを切り替えるメインスイッチです",
+  "polyweather.config.weather": "天気",
+  "polyweather.config.weather.option.clear": "晴れ",
+  "polyweather.config.weather.option.rain": "雨",
+  "polyweather.config.weather.option.storm": "雷雨",
+  "polyweather.config.weather.option.snow": "雪",
+  "polyweather.config.irl-weather": "現実の天気を使う",
+  "polyweather.config.enable-sounds": "サウンドを有効化",
+  "polyweather.config.enable-sounds.description": "見た目の天気に合わせた天候の音を再生します",
+  "polyweather.config.rain-strength": "雨の強さ",
+  "polyweather.config.snow-strength": "雪の強さ",
+  "polyweather.config.thunder-strength": "雷の強さ",
+  "polyweather.config.category.weather": "天気"
+}

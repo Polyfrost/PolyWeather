@@ -1,0 +1,16 @@
+{
+  "polyweather.config.enabled": "Enable PolyWeather",
+  "polyweather.config.enabled.description": "Master switch to enable/disable the mod",
+  "polyweather.config.weather": "Weather",
+  "polyweather.config.weather.option.clear": "Clear",
+  "polyweather.config.weather.option.rain": "Rain",
+  "polyweather.config.weather.option.storm": "Storm",
+  "polyweather.config.weather.option.snow": "Snow",
+  "polyweather.config.irl-weather": "Use IRL weather",
+  "polyweather.config.enable-sounds": "Enable Sounds",
+  "polyweather.config.enable-sounds.description": "Play weather sounds matching the visual weather",
+  "polyweather.config.rain-strength": "Rain intensity",
+  "polyweather.config.snow-strength": "Snow intensity",
+  "polyweather.config.thunder-strength": "Thunder intensity",
+  "polyweather.config.category.weather": "Weather"
+}
