@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated to OneConfig 1.12.1
 - Raised the minimum Fabric Loader version to 0.19.5
 - Improved performance while rain or snow is visible, mainly with IRL weather
+- Settings that do nothing because PolyWeather is off, or because IRL weather sets them, are grayed out, and so is Enable Sounds while the chosen weather is Clear or Snow
 
 ### Fixed
 
